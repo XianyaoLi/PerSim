@@ -54,7 +54,7 @@ For example, to serve a local model with [vLLM](https://github.com/vllm-project/
 vllm serve <model-id>  # exposes http://localhost:8000/v1
 ```
 
-In the paper, the generator was a supervised-fine-tuned Gemini 2.5 Flash (Vertex AI), which cannot be redistributed. We release [**persim-gemma-12b**](https://huggingface.co/xianyao/persim-gemma-12b) — Gemma 4 12B IT fine-tuned on the same SFT data — as an open-weight generator for this pipeline (see its model card for scope and limitations):
+In the paper, the generator was a supervised-fine-tuned Gemini 2.5 Flash (Vertex AI), which cannot be redistributed — Vertex AI does not allow exporting tuned weights; the tuned model exists only as a Google-hosted endpoint. We release [**persim-gemma-12b**](https://huggingface.co/xianyao/persim-gemma-12b) — Gemma 4 12B IT fine-tuned on the same SFT data — as an open-weight generator for this pipeline (see its model card for scope and limitations):
 
 ```bash
 vllm serve xianyao/persim-gemma-12b
