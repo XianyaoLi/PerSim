@@ -2,18 +2,23 @@
 
 Utilities for working with the [BEHAVIOR-1K OmniGibson](https://behavior.stanford.edu/getting_started/installation.html) simulator, provided **as-is** for provenance and reuse.
 
-> **Version pin.** These scripts were developed and run against **OmniGibson 3.7.0-alpha** (BEHAVIOR-1K `main`, August 2025 checkout) and the Isaac Sim release bundled with it. OmniGibson evolves quickly — scene/object asset lists, scene info schemas, and APIs change between releases — so **we do not guarantee these scripts run unmodified on newer versions**. They document exactly how the paper's scene data was produced and are a working starting point for adaptation.
+> **Version pin.** Developed and run against **OmniGibson 3.7.0-alpha** (BEHAVIOR-1K `main` @ `d9dd02fde`, August 2025) with **Isaac Sim 4.5.0** (the version pinned by that BEHAVIOR-1K checkout). OmniGibson evolves quickly — object/asset lists, scene contents, and APIs change between releases — so **these scripts are not guaranteed to run unmodified on newer versions**. They document exactly how the paper's scene data was produced and are a working starting point for adaptation.
 
 ## Contents
 
 | Script | Purpose |
 |---|---|
-| `export_scene_layouts.py <scene_model>` | Loads an interactive scene and exports (i) `<scene>_pos_info.json` — positions/AABBs of all anchor and movable objects, and (ii) `<scene>_summary.json` — the room-level summary consumed by [`../data_generation/`](../data_generation/). Writes to `output/scene_info/`. |
-| `run_all_exports.sh` | Exports all five paper scenes (`Rs_int`, `Ihlen_1_int`, `Merom_1_int`, `Wainscott_0_int`, `house_single_floor`). |
-| `persim_og_demo.py --query <object>` | In-simulator demo: loads `Wainscott_0_int`, spawns a PerSim-style object arrangement (target + co-occurrence cues + fillers per room), and provides keyboard robot control for interactive search. |
+| `export_scene_layouts.py [scenes ...]` | Exports, for any scene model in your OmniGibson dataset, (i) `<scene>_pos_info.json` — positions/AABBs/rooms of all anchor objects, and (ii) `<scene>_summary.json` — the room-level summary consumed by [`../data_generation/`](../data_generation/). No arguments = the 5 paper scenes. |
+| `place_objects.py --scene <model> --placements <json>` | Loads a scene and places movable objects on furniture via the `OnTop` state (with a drop-above fallback), then runs the simulator viewer for inspection. |
+| `placements_example.json` | Example placement spec for `Wainscott_0_int`: `[name, category, surface_name]` triples forming target + co-occurrence-cue clusters per room. Surface names come from the scene's `pos_info` export. |
 
-The exported artifacts for the five paper scenes are already released — summaries in [`../data_generation/scenes/`](../data_generation/scenes/) and `scene_info/` in the [trajectory dataset](https://huggingface.co/datasets/xianyao/persim-trajectories) — so none of this is required to run the pipeline or evaluation; it is only needed to export **new** scenes or to run the in-simulator demo.
+## Using your own scenes
+
+- **Any OmniGibson scene**: pass its model name to `export_scene_layouts.py` — nothing is specific to the five paper scenes.
+- **Scenes from other simulators or real homes**: skip OmniGibson entirely and write the two JSONs by hand — `<scene>_summary.json` is just `{room_name: [anchor_object_names]}` and `pos_info` is per-object `{category, position, aabb_center, aabb_extent, rooms}`. Match the shipped examples ([summaries](../data_generation/scenes/), [`scene_info/`](https://huggingface.co/datasets/xianyao/persim-trajectories) in the trajectory dataset) and the [`../data_generation/`](../data_generation/) pipeline and relation extraction will consume them unchanged.
+
+Exported artifacts for the five paper scenes are already released, so this module is only needed to export **new** scenes or to inspect arrangements in-simulator.
 
 ## Setup
 
-Install BEHAVIOR-1K / OmniGibson following the [official instructions](https://behavior.stanford.edu/getting_started/installation.html) (ideally the pinned version above), then run the scripts from this directory inside that environment.
+Install BEHAVIOR-1K / OmniGibson following the [official instructions](https://behavior.stanford.edu/getting_started/installation.html) (ideally the pinned version above), then run these scripts inside that environment.
