@@ -4,7 +4,7 @@ Data-generation pipeline for [PerSim (arXiv:2607.00022)](https://arxiv.org/abs/2
 
 Large-scale, personality-conditioned simulation of household object movements: given a Big-Five personality profile and an interactive home scene, an LLM simulates *where a person with that personality keeps and moves their belongings* over multiple days. The resulting data can be used to train and evaluate personalized object-search policies for household robots.
 
-> **Scope.** This pipeline is provided exactly as used in the paper, and was verified under the paper's configuration (scenes, item vocabulary, personas, and generator model reported there). Swapping in other models, scenes, or item sets is fully supported by design, but the quality of the resulting data is up to the model you plug in — validate with the included `check_*.py` scripts.
+> **Scope.** This pipeline is provided exactly as used in the paper. The paper's human validation (dual-layer, N=200) applies to **one specific data batch** — the [released trajectory dataset](https://huggingface.co/datasets/xianyao/persim-trajectories), generated under the paper's exact configuration — not to the pipeline as such. Data you generate with other models, scenes, or item sets (including the open-weight generator below) inherits only the **automatic** checks (`check_*.py`: format, containment, vocabulary, consistency); behavioral plausibility is a property of a generator + configuration + batch, so claims about your data require your own human validation — the [`../evaluation/`](../evaluation/) module documents the paper's protocol as a template. The pipeline is designed for exactly this loop: generate → validate → improve the generator → regenerate.
 
 ## Pipeline overview
 
