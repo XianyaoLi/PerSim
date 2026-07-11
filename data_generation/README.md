@@ -111,11 +111,11 @@ output/
             └── daily_states/              # per-day scene states + relations
 ```
 
-### How positions and co-occurrence are computed (no simulator needed)
+### How positions and co-occurrence are computed
 
-Per-day 3D positions of movable objects are derived **geometrically, not by physics simulation**: each object is placed relative to its anchor furniture's bounding box (multiple objects on the same anchor spread in a ring, plus small random jitter), using the anchor positions/AABBs from `scene_info` (included in the [trajectory dataset](https://huggingface.co/datasets/xianyao/persim-trajectories)). This is the paper's method — it runs on CPU in seconds and requires no OmniGibson/GPU at generation time.
+Anchor-furniture geometry (positions, bounding boxes, room membership) comes from OmniGibson scene state, exported with [`../simulator/`](../simulator/) and shipped as `scene_info/` in the [trajectory dataset](https://huggingface.co/datasets/xianyao/persim-trajectories). On top of that, `generate_relations.py` resolves each movable object's per-day position relative to its anchor's bounding box (objects sharing an anchor spread in a ring, with small jitter) and collects each object's neighbors within `--max_radius` (default 4.0 m, distance-binned at 0.5 m). Running this stage needs only the exported scene geometry — no simulator or GPU.
 
-`generate_relations.py` then collects, for every placed object, its neighbors within `--max_radius` (default 4.0 m, distance-binned at 0.5 m). Downstream, co-occurrence labels count same-room neighbors within δ = 2.5 m (`COOC_RADIUS` in the evaluation module's `dataloader.py`) — the paper's calibrated choice, supported by the neighbor-distance analysis in the paper; both radii are parameters you can change for your own scenes or label definitions.
+Downstream, co-occurrence labels count same-room neighbors within δ = 2.5 m (`COOC_RADIUS` in the evaluation module's `dataloader.py`). Both radii are parameters you can change for your own scenes or label definitions.
 
 ## Scenes and items
 
