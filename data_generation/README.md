@@ -1,0 +1,146 @@
+# PerSim Data-Generation Pipeline
+
+Data-generation pipeline for [PerSim (arXiv:2607.00022)](https://arxiv.org/abs/2607.00022), accepted to IROS 2026.
+
+Large-scale, personality-conditioned simulation of household object movements: given a Big-Five personality profile and an interactive home scene, an LLM simulates *where a person with that personality keeps and moves their belongings* over multiple days. The resulting data can be used to train and evaluate personalized object-search policies for household robots.
+
+> **Scope.** This pipeline is provided exactly as used in the paper, and was verified under the paper's configuration (scenes, item vocabulary, personas, and generator model reported there). Swapping in other models, scenes, or item sets is fully supported by design, but the quality of the resulting data is up to the model you plug in — validate with the included `check_*.py` scripts.
+
+## Pipeline overview
+
+```
+scenes/*_summary.json          all_movable_items.json
+        │                              │
+        ▼                              ▼
+1. generate_persona.py      16 Big-Five personas (L16 orthogonal design)
+2. generate_layouts.py      personality-conditioned initial item placements
+3. merge_layouts.py         merge placements into full scene layouts
+4. check_layouts.py         ── automatic validation ──
+5. generate_trajectories.py multi-day object-movement diaries (default 14 days)
+6. update_layouts.py        apply daily movements → per-day scene states
+7. check_trajectories.py    ── automatic validation ──
+8. generate_relations.py    geometric spatial relations (on/in/beside/under/hanging_on)
+9. check_relations.py       ── automatic validation ──
+```
+
+All LLM stages (1, 2, 5) go through a single OpenAI-compatible client (`api_client.py`); everything else is deterministic and runs offline.
+
+## Installation
+
+```bash
+git clone https://github.com/XianyaoLi/PerSim.git
+cd PerSim/data_generation
+pip install -r requirements.txt
+cp .env.example .env   # then edit .env
+```
+
+All commands below are run from `data_generation/`.
+
+## Bring your own LLM
+
+The pipeline talks to **any OpenAI-compatible endpoint**. Set three variables in `.env`:
+
+| Variable | Meaning | Example |
+|---|---|---|
+| `LLM_BASE_URL` | OpenAI-compatible endpoint | `http://localhost:8000/v1` (vLLM) |
+| `LLM_API_KEY` | API key (`EMPTY` for local servers) | `sk-or-...` |
+| `LLM_MODEL` | Model name your endpoint understands | `your-org/your-model` |
+
+For example, to serve a local model with [vLLM](https://github.com/vllm-project/vllm):
+
+```bash
+vllm serve <model-id>  # exposes http://localhost:8000/v1
+```
+
+In the paper, the generator was a supervised-fine-tuned Gemini 2.5 Flash (Vertex AI), which cannot be redistributed. We release [**persim-gemma-12b**](https://huggingface.co/xianyao/persim-gemma-12b) — Gemma 4 12B IT fine-tuned on the same SFT data — as an open-weight generator for this pipeline (see its model card for scope and limitations):
+
+```bash
+vllm serve xianyao/persim-gemma-12b
+# .env: LLM_BASE_URL=http://localhost:8000/v1  LLM_API_KEY=EMPTY  LLM_MODEL=xianyao/persim-gemma-12b
+```
+
+Any sufficiently capable instruction-following model will also run the pipeline; output quality should be checked with the validation scripts below.
+
+## Running the pipeline
+
+```bash
+# 1. Generate 16 persona profiles (L16(2^5) orthogonal Big-Five design, see config.py)
+python generate_persona.py
+
+# 2. Personality-conditioned initial placements for each persona × scene
+python generate_layouts.py
+
+# 3. Merge placements into full room-level layouts
+python merge_layouts.py
+
+# 4. Validate layouts (containment, room membership, duplicates, ...)
+python check_layouts.py
+
+# 5. Simulate day-by-day object movements (default: 14 days per persona × scene)
+python generate_trajectories.py
+
+# 6. Roll trajectories forward into per-day scene states
+python update_layouts.py
+
+# 7. Validate trajectories
+python check_trajectories.py
+
+# 8. Compute geometric spatial relations for every day state
+python generate_relations.py
+
+# 9. Validate relations
+python check_relations.py
+```
+
+Most scripts accept `--persona`, `--layout`/`--output`, and (for LLM stages) `--model` to override the defaults; run with `-h` for details. Generation is resumable — already-generated files are skipped or can be resumed with `--resume-from`.
+
+### Output structure
+
+```
+output/
+└── p1/ ... p16/                  # one folder per persona
+    ├── persona.json              # generated persona profile + Big-Five vector
+    └── layouts/
+        └── l1/ ... l5/           # one folder per scene
+            ├── movable_items.json        # personality-conditioned placements
+            ├── initial_positions.json    # merged full layout (day 0)
+            ├── trajectory/
+            │   ├── day_1.json ... day_14.json      # movement diaries
+            │   ├── positions_day_*.json            # per-day positions
+            │   └── meta.json
+            └── daily_states/              # per-day scene states + relations
+```
+
+## Scenes and items
+
+- `scenes/` ships room-level summaries of the five interactive scenes used in the paper (`Rs_int`, `Ihlen_1_int`, `Merom_1_int`, `Wainscott_0_int`, `house_single_floor`), exported from the [BEHAVIOR-1K OmniGibson](https://behavior.stanford.edu/getting_started/installation.html) simulator (built on NVIDIA Isaac Sim). The movable-item vocabulary is likewise grounded in BEHAVIOR-1K object categories. OmniGibson itself is **not** required to run the pipeline — export utilities will be released in the `simulator/` module.
+- To add a new scene (from any simulator, or a real home), provide a `<scene>_summary.json` following the format of the shipped files — rooms with their fixed furniture and positions — and list the scene in `LAYOUTS` in `config.py`.
+- `all_movable_items.json` defines the movable-item vocabulary. Edit it to extend the item set — the prompts and validators pick it up automatically.
+
+## Customization
+
+| What | Where |
+|---|---|
+| Personas / trait levels | `PERSONAS`, `TRAIT_LEVELS` in `config.py` |
+| Scenes | `LAYOUTS` in `config.py` + a `<scene>_summary.json` in `scenes/` |
+| Item vocabulary | `all_movable_items.json` |
+| Days per trajectory | `DAYS_PER_TRAJECTORY` in `config.py` |
+| Prompts | `prompt_templates.py` |
+| LLM endpoint | `.env` (see `.env.example`) |
+
+## Citation
+
+If you use this pipeline or the generated data, please cite:
+
+```bibtex
+@article{li2026personalize,
+  title   = {When to Personalize Household Object Search: A Rigidity-Gated Hybrid Policy},
+  author  = {Li, Xianyao and Wang, Yuhai and Xiao, Hu and Smith, Kaleb and Ye, Gilbert Yang and Du, Eric Jing},
+  journal = {arXiv preprint arXiv:2607.00022},
+  year    = {2026}
+}
+```
+
+## License
+
+Code is released under the [MIT License](LICENSE). BEHAVIOR-1K / OmniGibson scenes are subject to their own [license](https://behavior.stanford.edu/).

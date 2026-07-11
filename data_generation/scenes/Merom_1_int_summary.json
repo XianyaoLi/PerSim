@@ -1,0 +1,115 @@
+{
+    "living_room_0": [
+        "armchair_bslhmj_0",
+        "armchair_qplklw_0",
+        "bottom_cabinet_jhymlr_0",
+        "coffee_table_fqluyq_0",
+        "floor_lamp_vdxlda_0",
+        "floor_lamp_vdxlda_1",
+        "pot_plant_udqjui_2",
+        "sofa_xhxdqf_0",
+        "carpet_ctclvd_1",
+        "carpet_ctclvd_2",
+        "electric_switch_wseglt_14",
+        "electric_switch_wseglt_15",
+        "mirror_pevdqu_0",
+        "picture_etixod_0",
+        "picture_yrgaal_0",
+        "towel_rack_kqrmrh_0"
+    ],
+    "dining_room_0": [
+        "armchair_qplklw_1",
+        "armchair_qplklw_2",
+        "armchair_qplklw_3",
+        "breakfast_table_skczfi_0",
+        "pot_plant_udqjui_1",
+        "electric_switch_wseglt_0",
+        "picture_fhkzlm_0",
+        "picture_gwricv_0"
+    ],
+    "childs_room_0": [
+        "armchair_tcxiue_0",
+        "bed_zrumze_0",
+        "bottom_cabinet_bamfsz_0",
+        "bottom_cabinet_dajebq_0",
+        "ottoman_xcmniq_0",
+        "table_lamp_xbfgjc_0",
+        "carpet_ctclvd_0",
+        "electric_switch_wseglt_2",
+        "picture_qavxsz_0",
+        "picture_rciuob_0",
+        "picture_tlwjpv_0",
+        "picture_ytxhyl_0",
+        "picture_zsirgc_0"
+    ],
+    "bedroom_0": [
+        "bed_zrumze_1",
+        "bottom_cabinet_jrhgeu_0",
+        "bottom_cabinet_jrhgeu_1",
+        "bottom_cabinet_slgzfc_3",
+        "bottom_cabinet_slgzfc_4",
+        "hamper_clziqw_0",
+        "hamper_wdsnjy_0",
+        "pot_plant_udqjui_0",
+        "table_lamp_xbfgjc_1",
+        "table_lamp_xbfgjc_2",
+        "table_lamp_xbfgjc_3",
+        "electric_switch_wseglt_3",
+        "picture_fanvpf_0",
+        "picture_hhxttu_0",
+        "picture_jpfyrq_0",
+        "picture_lucjyq_0",
+        "picture_qjkajj_0",
+        "picture_qtvjzk_0",
+        "picture_szpupz_0",
+        "picture_wfdvzv_0"
+    ],
+    "kitchen_0": [
+        "bottom_cabinet_slgzfc_0",
+        "bottom_cabinet_slgzfc_1",
+        "bottom_cabinet_slgzfc_2",
+        "public_trash_can_zotrbg_0",
+        "bookcase_owvfik_0",
+        "bookcase_vgzdul_0",
+        "dishwasher_dngvvi_0",
+        "electric_switch_wseglt_7",
+        "electric_switch_wseglt_8",
+        "fridge_xyejdx_0",
+        "furniture_sink_czyfhq_0",
+        "picture_cltbty_0",
+        "picture_weqggl_0",
+        "range_hood_iqbpie_0",
+        "stove_rgpphy_0",
+        "top_cabinet_dmwxyl_0",
+        "top_cabinet_dmwxyl_1"
+    ],
+    "bathroom_0": [
+        "public_trash_can_zotrbg_1",
+        "bathtub_fdjykf_0",
+        "electric_switch_wseglt_6",
+        "furniture_sink_xiybkb_0",
+        "mirror_pevdqu_1",
+        "toilet_kfmkbm_0",
+        "top_cabinet_fqhdne_0"
+    ],
+    "closet_1": [
+        "electric_switch_wseglt_1"
+    ],
+    "empty_room_0": [
+        "electric_switch_wseglt_10"
+    ],
+    "empty_room_1": [
+        "electric_switch_wseglt_11"
+    ],
+    "corridor_0": [
+        "electric_switch_wseglt_12",
+        "electric_switch_wseglt_13"
+    ],
+    "closet_0": [
+        "electric_switch_wseglt_4",
+        "electric_switch_wseglt_5"
+    ],
+    "staircase_0": [
+        "electric_switch_wseglt_9"
+    ]
+}
