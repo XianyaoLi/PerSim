@@ -113,7 +113,7 @@ output/
 
 ## Scenes and items
 
-- `scenes/` ships room-level summaries of the five interactive scenes used in the paper (`Rs_int`, `Ihlen_1_int`, `Merom_1_int`, `Wainscott_0_int`, `house_single_floor`), exported from the [BEHAVIOR-1K OmniGibson](https://behavior.stanford.edu/getting_started/installation.html) simulator (built on NVIDIA Isaac Sim). The movable-item vocabulary is likewise grounded in BEHAVIOR-1K object categories. OmniGibson itself is **not** required to run the pipeline — export utilities will be released in the `simulator/` module.
+- `scenes/` ships room-level summaries of the five interactive scenes used in the paper (`Rs_int`, `Ihlen_1_int`, `Merom_1_int`, `Wainscott_0_int`, `house_single_floor`), exported from the [BEHAVIOR-1K OmniGibson](https://behavior.stanford.edu/getting_started/installation.html) simulator (an earlier release built on NVIDIA Isaac Sim 4.5). The movable-item vocabulary is likewise grounded in BEHAVIOR-1K object categories. OmniGibson itself is **not** required to run the pipeline; anchor-object positions for these scenes are included in the [trajectory dataset](https://huggingface.co/datasets/xianyao/persim-trajectories) (`scene_info/`).
 - To add a new scene (from any simulator, or a real home), provide a `<scene>_summary.json` following the format of the shipped files — rooms with their fixed furniture and positions — and list the scene in `LAYOUTS` in `config.py`.
 - `all_movable_items.json` defines the movable-item vocabulary. Edit it to extend the item set — the prompts and validators pick it up automatically.
 

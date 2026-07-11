@@ -12,7 +12,6 @@ Household robots that search for everyday objects (phone, keys, mug, ...) usuall
 | Module | Contents | Status |
 |---|---|---|
 | [`data_generation/`](data_generation/) | LLM pipeline for generating personality-conditioned object-movement trajectories in simulated homes (works with any OpenAI-compatible endpoint) | ✅ available |
-| `simulator/` | Scene/object export utilities for [BEHAVIOR-1K OmniGibson](https://behavior.stanford.edu/getting_started/installation.html) (built on NVIDIA Isaac Sim) — the source of our scenes and movable-object vocabulary | 🚧 coming soon |
 | [`evaluation/`](evaluation/) | Human-validation data + analysis, the rigidity-gated search evaluation, and the paper's trait-prior checkpoints — reproduces the paper's p<10⁻⁶, χ²=8.02, and ESC results cell-for-cell | ✅ available |
 | `demo/` | Interactive household search demo | 🚧 coming soon |
 
