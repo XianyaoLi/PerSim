@@ -21,7 +21,7 @@ Household robots that search for everyday objects (phone, keys, mug, ...) usuall
 - **Synthetic trajectory dataset**: [xianyao/persim-trajectories](https://huggingface.co/datasets/xianyao/persim-trajectories) (16 personas × 5 scenes × 14 days, 27,976 movement actions)
 - **SFT dataset** (near-raw human-calibrated anchors + conversion example): [xianyao/persim-sft](https://huggingface.co/datasets/xianyao/persim-sft)
 - **Fine-tuned open generator**: [xianyao/persim-gemma-12b](https://huggingface.co/xianyao/persim-gemma-12b) (Gemma 4 12B IT fine-tuned on the SFT dataset, Apache 2.0)
-- **Video**: [PerSim demo (YouTube)](https://youtu.be/-pKl6RIHL-8) — end-to-end household search demo
+- **Video**: [PerSim demo (YouTube)](https://youtu.be/-pKl6RIHL-8) — object-search demo in a simulated home digital twin
 - **Survey instrument** (live): [persim-amt-survey](https://xianyaoli.github.io/persim-amt-survey/) — the exact two-round instrument used in the N=200 study (BFI-10 + placement anchors; dual-layer validation); submissions are disabled
 
 ## Citation
