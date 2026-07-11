@@ -111,6 +111,12 @@ output/
             └── daily_states/              # per-day scene states + relations
 ```
 
+### How positions and co-occurrence are computed (no simulator needed)
+
+Per-day 3D positions of movable objects are derived **geometrically, not by physics simulation**: each object is placed relative to its anchor furniture's bounding box (multiple objects on the same anchor spread in a ring, plus small random jitter), using the anchor positions/AABBs from `scene_info` (included in the [trajectory dataset](https://huggingface.co/datasets/xianyao/persim-trajectories)). This is the paper's method — it runs on CPU in seconds and requires no OmniGibson/GPU at generation time.
+
+`generate_relations.py` then collects, for every placed object, its neighbors within `--max_radius` (default 4.0 m, distance-binned at 0.5 m). Downstream, co-occurrence labels count same-room neighbors within δ = 2.5 m (`COOC_RADIUS` in the evaluation module's `dataloader.py`) — the paper's calibrated choice, supported by the neighbor-distance analysis in the paper; both radii are parameters you can change for your own scenes or label definitions.
+
 ## Scenes and items
 
 - `scenes/` ships room-level summaries of the five interactive scenes used in the paper (`Rs_int`, `Ihlen_1_int`, `Merom_1_int`, `Wainscott_0_int`, `house_single_floor`), exported from the [BEHAVIOR-1K OmniGibson](https://behavior.stanford.edu/getting_started/installation.html) simulator with [`../simulator/export_scene_layouts.py`](../simulator/) (pinned to OmniGibson 3.7.0-alpha). The movable-item vocabulary is likewise grounded in BEHAVIOR-1K object categories. OmniGibson itself is **not** required to run the pipeline; anchor-object positions for these scenes are included in the [trajectory dataset](https://huggingface.co/datasets/xianyao/persim-trajectories) (`scene_info/`).
