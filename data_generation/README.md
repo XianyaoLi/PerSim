@@ -89,7 +89,7 @@ python generate_relations.py
 python check_relations.py
 ```
 
-Most scripts accept `--persona`, `--layout`/`--output`, and (for LLM stages) `--model` to override the defaults; run with `-h` for details. Generation is resumable — already-generated files are skipped or can be resumed with `--resume-from`.
+Most scripts accept `--persona`, `--layout`/`--output`, and (for LLM stages) `--model` to override the defaults; run with `-h` for details. Generation is resumable — already-generated files are skipped, or continue from a given persona/layout with `--resume`.
 
 ### Output structure
 
