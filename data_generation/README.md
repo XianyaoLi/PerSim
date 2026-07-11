@@ -113,7 +113,9 @@ output/
 
 ### How positions and co-occurrence are computed
 
-Anchor-furniture geometry (positions, bounding boxes, room membership) comes from OmniGibson scene state, exported with [`../simulator/`](../simulator/) and shipped as `scene_info/` in the [trajectory dataset](https://huggingface.co/datasets/xianyao/persim-trajectories). On top of that, `generate_relations.py` resolves each movable object's per-day position relative to its anchor's bounding box (objects sharing an anchor spread in a ring, with small jitter) and collects each object's neighbors within `--max_radius` (default 4.0 m, distance-binned at 0.5 m). Running this stage needs only the exported scene geometry — no simulator or GPU.
+In the paper, validated layouts were instantiated in OmniGibson and per-day object centroids were extracted from simulator state; the in-simulator placement itself samples a random pose on the anchor surface (OmniGibson's `OnTop` kinematics sampling — the mechanism behind [`../simulator/place_objects.py`](../simulator/)). Anchor-furniture geometry (positions, bounding boxes, room membership) is exported from the same scene state and shipped as `scene_info/` in the [trajectory dataset](https://huggingface.co/datasets/xianyao/persim-trajectories).
+
+For users who cannot run per-day simulator snapshots (OmniGibson rendering is GPU-heavy), `generate_relations.py` includes a **CPU-only fallback** that approximates this process: each movable object's daily position is resolved relative to its anchor's bounding box (objects sharing an anchor spread in a ring, with small jitter) — random placement on the anchor, just without the physics. Neighbors are then collected within `--max_radius` (default 4.0 m, distance-binned at 0.5 m).
 
 Downstream, co-occurrence labels count same-room neighbors within δ = 2.5 m (`COOC_RADIUS` in the evaluation module's `dataloader.py`). Both radii are parameters you can change for your own scenes or label definitions.
 

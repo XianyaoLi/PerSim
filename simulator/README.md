@@ -9,7 +9,7 @@ Utilities for working with the [BEHAVIOR-1K OmniGibson](https://behavior.stanfor
 | Script | Purpose |
 |---|---|
 | `export_scene_layouts.py [scenes ...]` | Exports, for any scene model in your OmniGibson dataset, (i) `<scene>_pos_info.json` — positions/AABBs/rooms of all anchor objects, and (ii) `<scene>_summary.json` — the room-level summary consumed by [`../data_generation/`](../data_generation/). No arguments = the 5 paper scenes. |
-| `place_objects.py --scene <model> --placements <json>` | Loads a scene and places movable objects on furniture via the `OnTop` state (with a drop-above fallback), then runs the simulator viewer for inspection. |
+| `place_objects.py --scene <model> --placements <json>` | Loads a scene and places movable objects on furniture via the `OnTop` state (stochastic pose sampling on the support surface, with a drop-above fallback), then runs the simulator viewer for inspection. This is the building block of the paper's per-day in-simulator instantiation; a CPU-only geometric fallback lives in [`../data_generation/generate_relations.py`](../data_generation/). |
 | `placements_example.json` | Example placement spec for `Wainscott_0_int`: `[name, category, surface_name]` triples forming target + co-occurrence-cue clusters per room. Surface names come from the scene's `pos_info` export. |
 
 ## Using your own scenes
