@@ -1,6 +1,6 @@
 # PerSim Evaluation
 
-Human-study validation data,the rigidity-gated hybrid policy and search-cost evaluation from [PerSim (arXiv:2607.00022)](https://arxiv.org/abs/2607.00022).
+Human-study validation data, the rigidity-gated hybrid policy and search-cost evaluation from [PerSim (arXiv:2607.00022)](https://arxiv.org/abs/2607.00022).
 
 ## Data
 
