@@ -10,7 +10,7 @@ Human-study validation data and (coming soon) the rigidity-gated hybrid policy a
 |---|---|
 | `big5_vector` | Participant's Big-Five scores (O/C/E/A/N in [0,1], from BFI-10) |
 | `matched_config`, `match_distance` | Nearest discrete persona configuration and its distance (used in the trait-space generalization test) |
-| `layer1_ratings` | Layer 1: behavioral-plausibility ratings (1–5) of sampled synthetic transitions, keyed by transition id; includes catch trials |
+| `layer1_ratings` | Layer 1: behavioral-plausibility ratings (1–5) of sampled synthetic transitions — each card presented the object movement together with the resident's persona sketch and the event's trigger and time of day — keyed by transition id; includes catch trials |
 | `catch_transition_passed`, `catch_rating` | Layer 1 catch-trial quality control |
 | `layer2_ab_positions` | Layer 2: blinded A/B presentation side per object (`trait_left`/`trait_right`) |
 | `layer2_preference` | Layer 2: which side the participant preferred per object |
@@ -31,7 +31,7 @@ python validation_stats.py        # reads data/human_study_round2.jsonl
 
 Recomputes, from the released de-identified data:
 
-- **Layer 1** — behavioral plausibility of synthetic transitions: 1,000 ratings from 200 participants, mean **3.85 / 5**, one-sample t-test vs. the pre-registered 3.5 threshold: t = 7.93, **p < 10⁻⁶**;
+- **Layer 1** — behavioral plausibility of synthetic transitions, rated in context (persona sketch, event trigger, time of day): 1,000 ratings from 200 participants, mean **3.85 / 5**, one-sample t-test vs. the pre-registered 3.5 threshold: t = 7.93, **p < 10⁻⁶**;
 - **Layer 2** — blinded A/B preference stratified by placement rigidity: trait-conditioned predictions are favored significantly more for sensitive (Type B) than anchor (Type A) objects (+7.9 pp, **χ² = 8.02, p = 0.005**), the rigidity-modulated gradient that motivates the gate.
 
 Reference outputs are in [`results/`](results/) (`validation_stats.json` + the two paper figures).
@@ -42,7 +42,7 @@ Reference outputs are in [`results/`](results/) (`validation_stats.json` + the t
 python search_eval.py --data_path path/to/all_samples.json
 ```
 
-Rebuild `all_samples.json` from the [trajectory dataset](https://huggingface.co/datasets/xianyao/persim-trajectories) with `../data_generation/generate_relations.py`. The script evaluates three policies on the test split (n = 1,711 queries over the 15 rigidity-scored objects), using the 5-seed ensemble of the paper's trait-conditioned prior shipped in `checkpoints/`:
+Rebuild `all_samples.json` from the [synthetic dataset](https://huggingface.co/datasets/xianyao/persim-synthetic-data) with `../data_generation/generate_relations.py`. The script evaluates three policies on the test split (n = 1,711 queries over the 15 rigidity-scored objects), using the 5-seed ensemble of the paper's trait-conditioned prior shipped in `checkpoints/`:
 
 | Policy | ERV ↓ | CP@5 ↑ | ESC ↓ |
 |---|---|---|---|
