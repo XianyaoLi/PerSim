@@ -51,8 +51,7 @@ The pipeline talks to **any OpenAI-compatible endpoint**. Set three variables in
 In the paper, the generator was a supervised-fine-tuned Gemini 2.5 Flash (Vertex AI), which cannot be redistributed — Vertex AI does not allow exporting tuned weights; the tuned model exists only as a Google-hosted endpoint. We release [**persim-gemma-12b**](https://huggingface.co/xianyao/persim-gemma-12b) — Gemma 4 12B IT fine-tuned on the same SFT data — as an open-weight generator for the pipeline's **placement/layout stage**. Its model card recommends a per-stage split under open weights (fine-tune for `generate_layouts.py`, base `google/gemma-4-12B-it` for persona and trajectory generation, via each script's `--model` flag); see the card for validated scope and known gaps:
 
 ```bash
-vllm serve xianyao/persim-gemma-12b   # exposes http://localhost:8000/v1
-# .env: LLM_BASE_URL=http://localhost:8000/v1  LLM_API_KEY=EMPTY
+vllm serve xianyao/persim-gemma-12b  
 python generate_layouts.py --model xianyao/persim-gemma-12b
 ```
 
