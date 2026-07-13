@@ -1,4 +1,4 @@
-# PerSim — When to Personalize Household Object Search
+# PerSim
 
 [![arXiv](https://img.shields.io/badge/arXiv-2607.00022-b31b1b.svg)](https://arxiv.org/abs/2607.00022)
 
