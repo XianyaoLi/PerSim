@@ -14,7 +14,7 @@ Utilities for working with the [BEHAVIOR-1K OmniGibson](https://behavior.stanfor
 
 ## Using your own scenes
 
-- **Any OmniGibson scene**: pass its model name to `export_scene_layouts.py` — nothing is specific to the five paper scenes.
+- **Any OmniGibson scenes**: pass its model name to `export_scene_layouts.py` — nothing is specific to the five paper scenes.
 - **Scenes from other simulators or real homes**: skip OmniGibson entirely and write the two JSONs by hand — `<scene>_summary.json` is just `{room_name: [anchor_object_names]}` and `pos_info` is per-object `{category, position, aabb_center, aabb_extent, rooms}`. Match the shipped examples ([summaries](../data_generation/scenes/), [`scene_info/`](https://huggingface.co/datasets/xianyao/persim-synthetic-data) in the synthetic dataset) and the [`../data_generation/`](../data_generation/) pipeline and relation extraction will consume them unchanged.
 
 Exported artifacts for the five paper scenes are already released, so this module is only needed to export **new** scenes or to inspect arrangements in-simulator.
